@@ -41,7 +41,7 @@ The builder now confirms the selected filename, source size, verification result
 
 ## Build and install
 
-Open the [A350 Dynamics website](https://jaskran0417.github.io/A350-Dynamics-Aerofly/#release/v1.2) and choose **One-Step Patcher**. First-time users select the original A350 checklist or purchased DLC; returning users select their previous complete A350 Dynamics TME. The builder verifies the input and produces a single complete TME for the latest approved release. The current public release is v1.2.
+Open the [A350 Dynamics website](https://jaskran0417.github.io/A350-Dynamics-Aerofly/#index) and choose **One-Step Patcher**. First-time users select the original A350 checklist or purchased DLC; returning users select their previous complete A350 Dynamics TME. The builder verifies the input and produces a single complete TME for the latest approved release. The current public release is v1.2.
 
 Follow the illustrated Android installation guide to place the generated TME beside your original DLC. The purchased DLC is not modified, and its original checklist is processed locally in your browser.
 
