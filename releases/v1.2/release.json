@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "version": "v1.2",
   "patchFile": "checklist.tmcpatch.json",
-  "coreFile": "jaskran_350_ADV12_CORE_ONLY.tme",
+  "coreFile": "jaskran_350_ADV1.2_CORE_ONLY.tme",
   "finalName": "Jaskran_A350_ADV_v1.2.tme",
   "targetPath": "dlc_aircraft_a350_1000/aircraft/a350_1000/checklist.tmc",
   "originalBytes": 409366,
