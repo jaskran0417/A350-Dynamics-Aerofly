@@ -20,7 +20,7 @@ During gravity landing-gear extension, **L/G NOT LOCKED DOWN** and its associate
 
 ## Usage & Redistribution
 
-A350 Dynamics is free for personal use. You may make changes for your own personal use and share the official website. Reuploading, distributing modified versions or using my original code, custom systems or other original project assets in any other mod, free or paid, requires my prior written permission. Giving credit does not replace permission.
+A350 Dynamics is and will remain a free community project. Reuploading or redistributing the mod, sharing modified versions, or using my original code, custom systems or other original project assets in any other mod requires my prior written permission. This applies to mods for any aircraft or platform, whether free or paid. Giving credit does not replace permission.
 
 These terms apply to my original contributions. Third-party material remains subject to its own licenses. See [LICENSE.txt](LICENSE.txt) and the [website usage policy](https://jaskran0417.github.io/A350-Dynamics-Aerofly/#credits/usage-redistribution).
 
