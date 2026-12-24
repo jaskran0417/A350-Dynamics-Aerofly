@@ -1,0 +1,15 @@
+A350 Dynamics — Usage & Redistribution
+
+A350 Dynamics is and will remain a free community project. You're welcome to use the mod, make changes for your own personal use and share the official website with others.
+
+Please do not reupload or redistribute the mod, share modified versions, or copy any of my original code, custom systems or other original project assets into another mod without my prior written permission. This applies to mods for any aircraft or platform, whether they are free or paid.
+
+Giving credit is appreciated, but it does not replace permission.
+
+Please respect the work and time that have gone into developing this project.
+
+These terms apply to my original contributions. All third-party content remains subject to its respective ownership and licensing terms.
+
+Nothing in these terms restricts rights granted under GitHub's Terms of Service, applicable law or third-party licenses.
+
+© 2026 Jaskran (jashan0076). All rights reserved except as permitted above.
