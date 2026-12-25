@@ -4,6 +4,8 @@ A350 Dynamics is and will remain a free community project.
 
 Please do not reupload or redistribute the mod, share modified versions, or copy any of my original code, custom systems or other original project assets into another mod without my prior written permission. This applies to mods for any aircraft or platform, whether they are free or paid.
 
+These terms apply to every release of A350 Dynamics, including the initial release, all previous and current versions, future releases and updates, and modified builds containing my original contributions.
+
 Giving credit is appreciated, but it does not replace permission.
 
 Please respect the work and time that have gone into developing this project.
