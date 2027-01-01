@@ -26,11 +26,11 @@ These terms apply to my original contributions. Third-party material remains sub
 
 The website's **Releases & Changelog** page is an informational catalog of publicly released versions, their features, changes and release details. The v1.0 release-history entry has **no download link**. Older versions remain visible as release notes only when a new version is published.
 
-The separate **One-Step Patcher** serves only the latest approved release, currently v1.2.1. Select the complete and untouched latest original purchased A350 DLC for either a new installation or an update. The full archive and both TMC files must match the supported SHA-256 fingerprints. The browser reconstructs the checklist and co-pilot settings locally and inserts them into the optional systems core. Neither an extracted checklist nor an earlier mod TME is accepted for v1.2.1. No DLC file is uploaded or modified.
+The separate **One-Step Patcher** serves only the latest approved release, currently v1.2.1. For a new installation or update, select the supported original purchased A350 DLC, or both original files (`checklist.tmc` and `copilot.tmc`) copied from it. The builder verifies the full DLC when selected, or the two source files individually, and creates the same optional TME locally. Earlier mod packages are not accepted. No source file is uploaded or changed.
 
 ## v1.2.1 release notes
 
-This update expands the physical fuel, APU, pneumatic, air-conditioning, icing and anti-ice models; adds and refines ECAM procedures; improves FMS fuel references and managed-speed behavior; and refines electrical supply, powered presets, cockpit shutdown and taxi braking. SEC2 uses actual normal or qualified emergency DC power. Original pilot and co-pilot eye points are restored while camera movement and damping remain. The patcher verifies the complete supported original DLC and reconstructs both required TMC files locally.
+This update expands the physical fuel, APU, pneumatic, air-conditioning, icing and anti-ice models; adds and refines ECAM procedures; improves FMS fuel references and managed-speed behavior; and refines electrical supply, powered presets, cockpit shutdown and taxi braking. SEC2 uses actual normal or qualified emergency DC power. Original pilot and co-pilot eye points are restored while camera movement and damping remain. The patcher verifies the original source files and builds the optional TME locally.
 
 **BLOCK/FOB reference capture:** At simulator initialization, the system captures the native FMS BlockFuel value as its initial planning reference. During eligible ground preflight with both engines off and no engine fuel flow, it captures and holds the actual cockpit FOB, calculated from left-wing, right-wing and centre usable fuel. This is a planning-reference capture; it does not itself change the physical fuel quantity loaded at spawn.
 
@@ -59,7 +59,7 @@ The combined ECAM checklist is unchanged from v1.0. Existing v1.0 users can sele
 
 ## Build and install
 
-Open the [A350 Dynamics website](https://jaskran0417.github.io/A350-Dynamics-Aerofly/#index) and choose **One-Step Patcher**. For both new installations and updates select the complete latest purchased A350 DLC. The builder verifies the source and generates one complete optional TME. The current public release is v1.2.1.
+Open the [A350 Dynamics website](https://jaskran0417.github.io/A350-Dynamics-Aerofly/#index) and choose **One-Step Patcher**. For both new installations and updates select the supported original A350 DLC or both original TMC files. Tap Build, then Download when the package is ready. The current public release is v1.2.1.
 
 Follow the illustrated Android installation guide to place the generated TME beside your original DLC. The purchased DLC is not modified, and its original checklist and co-pilot settings are processed locally in your browser.
 

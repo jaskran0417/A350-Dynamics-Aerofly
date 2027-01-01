@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "version": "v1.2.1",
-  "sourceMode": "original-dlc-only",
+  "sourceMode": "original-dlc-or-tmcs",
   "originalDlcBytes": 281260279,
   "originalDlcSha256": "a4c4f1c57a03454601746cf35ec3e81d09ee3e6549dbaf3b5c84605d262520a5",
   "patchFile": "checklist.tmcpatch.json",

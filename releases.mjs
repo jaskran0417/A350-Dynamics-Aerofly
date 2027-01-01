@@ -45,7 +45,7 @@ export function validateManifest(m,version){
   }
   if(m.schemaVersion===2){
     const c=m.copilot;
-    if(m.sourceMode!=='original-dlc-only'||!size(m.originalDlcBytes,2147483648)||!hash(m.originalDlcSha256)||
+    if(!['original-dlc-only','original-dlc-or-tmcs'].includes(m.sourceMode)||!size(m.originalDlcBytes,2147483648)||!hash(m.originalDlcSha256)||
        m.upgradePatches!==undefined||!c||c.targetPath!=='dlc_aircraft_a350_1000/aircraft/a350_1000/copilot.tmc'||
        !fileName(c.patchFile)||!c.patchFile.endsWith('.tmcpatch.json')||c.patchFile===m.patchFile||
        !size(c.originalBytes,4194304)||!size(c.outputBytes,2097152)||!size(c.patchBytes,25165824)||

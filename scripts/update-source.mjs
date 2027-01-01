@@ -28,12 +28,34 @@ async function verifyPreviousTme(file,previous,checklist) {
   }
   return true;
 }
+// Extracted files must match both separately published source fingerprints.
+export async function inspectOriginalTmc(file,manifest) {
+  if(manifest.schemaVersion!==2||manifest.sourceMode!=='original-dlc-or-tmcs')throw Error('This release requires the complete original A350 DLC.');
+  if(!(file instanceof Blob))throw Error('Select an original checklist.tmc or copilot.tmc.');
+  const candidates=[
+    {kind:'checklist',bytes:manifest.originalBytes,sha:manifest.originalSha256},
+    {kind:'copilot',bytes:manifest.copilot.originalBytes,sha:manifest.copilot.originalSha256}
+  ].filter(x=>file.size===x.bytes);
+  if(!candidates.length)throw Error('The selected TMC does not match either original file for this release.');
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  const sha=await sha256(bytes);
+  const match=candidates.find(x=>x.sha===sha);
+  if(!match)throw Error('The selected TMC checksum does not match the supported original file.');
+  return {kind:match.kind,bytes,sha};
+}
+export function combineOriginalTmcs(parts,manifest) {
+  if(manifest.schemaVersion!==2||manifest.sourceMode!=='original-dlc-or-tmcs')throw Error('Extracted source files are not supported for this release.');
+  const c=parts.checklist,p=parts.copilot;
+  if(!c||!p||c.kind!=='checklist'||p.kind!=='copilot'||c.bytes.length!==manifest.originalBytes||c.sha!==manifest.originalSha256||
+     p.bytes.length!==manifest.copilot.originalBytes||p.sha!==manifest.copilot.originalSha256)throw Error('Both matching original TMC files are required.');
+  return {type:'original',sourceMode:'tmcs',bytes:c.bytes,sha:c.sha,copilot:p.bytes,copilotSha:p.sha,version:null,name:'checklist.tmc + copilot.tmc'};
+}
 export async function inspectInput(file,manifest,catalog,onProgress) {
   if(manifest.schemaVersion===2){
     if(!(file instanceof Blob)||file.size!==manifest.originalDlcBytes){
-      if(/\.tmc$/i.test(file?.name||''))throw Error('This release requires the complete original A350 DLC. An extracted checklist or co-pilot file is not sufficient.');
-      if(/A350.*ADV|A350.*Dynamics/i.test(file?.name||''))throw Error('Previous A350 Dynamics packages are not supported as source files for this release. Select the complete original purchased A350 DLC.');
-      throw Error('Select the complete supported original purchased A350 DLC (dlc_aircraft_a350_1000.tme). Previous mods and extracted checklist files are not accepted.');
+      if(/\.tmc$/i.test(file?.name||''))throw Error('Select both matching original TMC files (checklist.tmc and copilot.tmc), or the complete original A350 DLC.');
+      if(/A350.*ADV|A350.*Dynamics/i.test(file?.name||''))throw Error('Previous A350 Dynamics packages are not supported as source files for this release. Select your original DLC or both original TMC files.');
+      throw Error('Select the supported original purchased A350 DLC or both matching original TMC files.');
     }
     if(await sha256File(file,onProgress)!==manifest.originalDlcSha256)throw Error('The original DLC SHA-256 does not match the supported revision. Select the supported untouched purchased A350 DLC. If Aerofly has updated beyond the supported revision, wait for a compatible mod update.');
     const dir=await readDirectory(file);
@@ -41,7 +63,7 @@ export async function inspectInput(file,manifest,catalog,onProgress) {
     const copilot=await extract(file,dir,manifest.copilot.targetPath,manifest.copilot.originalBytes);
     const sha=await sha256(bytes),copilotSha=await sha256(copilot);
     if(sha!==manifest.originalSha256||copilotSha!==manifest.copilot.originalSha256)throw Error('Original DLC TMC verification failed.');
-    return {type:'original',bytes,sha,copilot,copilotSha,version:null,name:file.name||'Original A350 DLC'};
+    return {type:'original',sourceMode:'dlc',bytes,sha,copilot,copilotSha,version:null,name:file.name||'Original A350 DLC'};
   }
   const c=await readChecklist(file);
   if(c.bytes.length===manifest.originalBytes&&c.sha===manifest.originalSha256){

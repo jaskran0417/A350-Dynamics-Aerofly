@@ -9,7 +9,7 @@
       "date": "2027-01-01",
       "displayName": "A350 Dynamics v1.2.1",
       "summary": "A major systems update for Aerofly FS Global on Android, expanding the A350-1000 electrical, fuel, APU, pneumatic, environmental, icing, flight-management and ECAM models while refining ground handling and powered-preset behavior.",
-      "notes": "The One-Step Patcher now requires the complete matching original purchased A350 DLC for both new installations and updates. It verifies the full archive and reconstructs the checklist and co-pilot settings locally, then builds one complete optional TME. Your original DLC remains unchanged. The public mod remains free. Simulator-dependent behavior may vary; release-package integrity checks are not a substitute for flight testing.",
+      "notes": "Use the supported original purchased A350 DLC or both original TMC files (checklist.tmc and copilot.tmc) for new installations and updates. The One-Step Patcher verifies your source files and generates one optional TME locally. Your original DLC remains unchanged.",
       "catalogDownload": true,
       "changes": {
         "added": [
