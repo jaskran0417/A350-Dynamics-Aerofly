@@ -8,11 +8,7 @@ The modification adds interconnected fuel-delivery models, including pumps, valv
 
 ## Public A350 Dynamics v1.2.1
 
-A350 Dynamics v1.2.1 is the latest public Android systems extension. Older posts in the development forum mentioning missing custom ECAM messages or incomplete feature wiring refer to earlier builds. The public release includes the interconnected advertised systems and custom ECAM warnings, cautions, memos and procedures. The One-Step Patcher integrates these with the user's own original A350 checklist and co-pilot settings inside a single TME; no separate checklist or co-pilot file is required. Indications appear only when their triggering conditions are met, not continuously during normal flight. New reports and improvements remain welcome.
-
-## Known gravity-extension behavior
-
-During gravity landing-gear extension, **L/G NOT LOCKED DOWN** and its associated ECAM procedure may appear briefly while the nose gear is still extending. In the reported tests, the indication clears automatically once the nose gear is downlocked. A warning that persists after downlock should be reported.
+A350 Dynamics v1.2.1 is the latest public Android systems extension. The public release includes the interconnected advertised systems and custom ECAM warnings, cautions, memos and procedures. The One-Step Patcher integrates these with the user's own original A350 checklist and co-pilot settings inside a single TME; no separate checklist or co-pilot file is required. Indications appear only when their triggering conditions are met, not continuously during normal flight. New reports and improvements remain welcome.
 
 ## Supported platform and original files
 
@@ -28,13 +24,19 @@ These terms apply to my original contributions. Third-party material remains sub
 
 ## Public releases and version history
 
-The website's **Releases & Changelog** page is an informational catalog of publicly released versions, their features, changes, dates and known behaviors. The v1.0 release-history entry has **no download link**. Older versions remain visible as release notes only when a new version is published.
+The website's **Releases & Changelog** page is an informational catalog of publicly released versions, their features, changes and release details. The v1.0 release-history entry has **no download link**. Older versions remain visible as release notes only when a new version is published.
 
 The separate **One-Step Patcher** serves only the latest approved release, currently v1.2.1. Select the complete and untouched latest original purchased A350 DLC for either a new installation or an update. The full archive and both TMC files must match the supported SHA-256 fingerprints. The browser reconstructs the checklist and co-pilot settings locally and inserts them into the optional systems core. Neither an extracted checklist nor an earlier mod TME is accepted for v1.2.1. No DLC file is uploaded or modified.
 
 ## v1.2.1 release notes
 
 This update expands the physical fuel, APU, pneumatic, air-conditioning, icing and anti-ice models; adds and refines ECAM procedures; improves FMS fuel references and managed-speed behavior; and refines electrical supply, powered presets, cockpit shutdown and taxi braking. SEC2 uses actual normal or qualified emergency DC power. Original pilot and co-pilot eye points are restored while camera movement and damping remain. The patcher verifies the complete supported original DLC and reconstructs both required TMC files locally.
+
+**BLOCK/FOB reference capture:** At simulator initialization, the system captures the native FMS BlockFuel value as its initial planning reference. During eligible ground preflight with both engines off and no engine fuel flow, it captures and holds the actual cockpit FOB, calculated from left-wing, right-wing and centre usable fuel. This is a planning-reference capture; it does not itself change the physical fuel quantity loaded at spawn.
+
+**Refuelling permission (OK) gate:** A refuel session is permitted only on the ground while stationary, with the fuel-management system, refuel valves and flight-warning computer powered; both engine master switches off; jettison and both crossfeeds off; manual wing-to-centre transfer not selected; simulator initialization complete; and a positive stored Block target below tank capacity.
+
+**Dynamic refuelling:** The system captures the planned Block target and current physical cockpit FOB, calculates the required uplift, adapts flow to the required quantity, ramps flow up at the start and tapers it near the target. Separate left-wing, right-wing and centre-tank inlets are controlled by available tank capacity and forward pressure. Physical fuel-inventory change is monitored, with no-flow, interruption, overshoot, capacity-stall and invalid-defuel fault handling. Confirmed active flow drives the REFUEL IN PROGRESS memo.
 
 [Read the full v1.2.1 changelog on the website](https://jaskran0417.github.io/A350-Dynamics-Aerofly/#release/v1.2.1).
 
@@ -51,7 +53,9 @@ The v1.1 and v1.0 release notes below remain historical and their published file
 - **Cold & Dark control-surface resting positions:** Elevators, inner/outer ailerons, and rudder have updated unpowered preset positions.
 - **Stock A350 FMC EFOB correction:** The original A350 DLC's FMC could estimate destination EFOB incorrectly. A350 Dynamics v1.1 corrects that **stock aircraft calculation path**, feeding the mod-linked cockpit FOB into fuel prediction and displaying its predicted destination fuel output. This does not describe a regression introduced by the mod.
 
-At the time of v1.1, the builder confirmed the selected filename, source size, verification result, and the completed TME download filename. Original input and earlier complete A350 Dynamics TME input were both validated locally; no selected file is uploaded to the website.\n\nThe combined ECAM checklist is unchanged from v1.0. Existing v1.0 users can select their previously generated full TME to reuse the verified checklist and build one complete v1.1 replacement. First-time users can still select the original DLC or checklist. A static package-integrity check does not substitute for simulator testing.
+At the time of v1.1, the builder confirmed the selected filename, source size, verification result, and the completed TME download filename. Original input and earlier complete A350 Dynamics TME input were both validated locally; no selected file is uploaded to the website.
+
+The combined ECAM checklist is unchanged from v1.0. Existing v1.0 users can select their previously generated full TME to reuse the verified checklist and build one complete v1.1 replacement. First-time users can still select the original DLC or checklist. A static package-integrity check does not substitute for simulator testing.
 
 ## Build and install
 

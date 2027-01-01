@@ -19,11 +19,13 @@
           "Additional air-data, anti-ice, APU, pneumatic, electrical and flight-control ECAM procedures and status indications. The primary message registry grows from 227 to 254 entries; 75 secondary memo entries remain registered.",
           "Additional fuel delivery components: 31 fuel rails, 44 valves and six fuel-flow consumer objects, compared with 29, 40 and five in v1.2.",
           "Cost-index-dependent managed speed and long-range cruise estimates for the FMS. Scheduling values are simulation estimates, not certified aircraft performance data.",
-          "Separate normal and qualified emergency DC electrical supply paths for SEC2, retaining normal-source priority and actual source-dependent availability."
+          "Separate normal and qualified emergency DC electrical supply paths for SEC2, retaining normal-source priority and actual source-dependent availability.",
+          "Spawn/preflight BLOCK reference capture: at simulator initialization the system stores the native FMS BlockFuel value as the initial planning reference. During a valid on-ground FMS preflight with both engines off and no engine fuel flow, it captures and holds actual cockpit FOB calculated from left-wing, right-wing and centre usable fuel. This is a planning-reference capture; it does not itself change the physical fuel quantity loaded at spawn.",
+          "Refuelling start-permission (OK) gate: a session is allowed only on the ground while stationary, with the fuel-management system powered, refuel valves selected and at least one flight-warning computer booted; both engine master switches off; jettison and both crossfeed valves off; manual wing-to-centre transfer not selected; simulator initialization complete; and a positive stored Block target below tank capacity.",
+          "Dynamic target-based refuelling: on session start the system captures the planned Block target and current physical cockpit FOB, calculates the required uplift, adapts the requested flow to that uplift, ramps flow up at the start and tapers it as the target is approached. Separate left-wing, right-wing and centre-tank inlet valves open only when the corresponding tank has room and forward pressure is available. Actual fuel-inventory change is monitored; no-flow, interruption, overshoot, capacity-stall and invalid-defuel conditions can end the session. Confirmed active flow drives the REFUEL IN PROGRESS memo."
         ],
         "improved": [
           "Fuel quantities, APU and engine fuel-use indications, and the underlying physical fuel delivery and starvation response.",
-          "BLOCK fuel planning reference and refueling logic: the planned block fuel no longer tracks falling live FOB in flight; capture remains limited to the appropriate preflight ground conditions.",
           "APU ECON mode, generator and actual pneumatic demand relationships, fuel-pressure indications, automatic shutdown and fuel-qualified dual-engine-failure autostart behavior.",
           "Engine bleed pressure, pack availability, thermal-zone responses, cabin pressure and related air-system ECAM logic.",
           "Electrical source qualification, external power connection, actual AC/DC and transformer-rectifier availability, battery contactor and first-power behavior.",
@@ -44,8 +46,7 @@
           "Corrected selected abnormal checklist information-row and conditional nesting presentation, including dual-pack and air-data procedures.",
           "Restored the stock pilot and co-pilot eye points while retaining camera movement and damping; no revised HUD optical model is claimed."
         ]
-      },
-      "knownBehavior": "The native HUD has a finite eye box and may clip at extreme viewing angles. During gravity gear extension, L/G NOT LOCKED DOWN may briefly appear until downlock. Icing exposure and managed-speed schedules are simulator approximations. The shutdown change is source-verified; exact shutdown timing and emergency transfer behavior depend on simulator conditions."
+      }
     },
     {
       "version": "v1.2",
@@ -65,7 +66,6 @@
           "Preserved independent second-engine-start fuel-used reference resets without modifying the new native FMS cumulative fuel-use counters."
         ]
       },
-      "knownBehavior": "A350 Dynamics v1.2 targets the updated A350 DLC. Legacy v1.1 remains historical for owners of earlier Aerofly versions. During gravity gear extension, L/G NOT LOCKED DOWN can briefly appear until downlock. The pre-existing public company BLOCK/FOB sender behavior was not changed in this compatibility update.",
       "upgradeSource": {
         "checklistBytes": 664775,
         "checklistSha256": "71395d82f831cf12e771abf58775dbd34d6685b3baf5ed33908d7fce4cf99e1c",
@@ -170,7 +170,6 @@
         ],
         "fixed": []
       },
-      "knownBehavior": "During gravity gear extension, L/G NOT LOCKED DOWN may appear briefly while the nose gear extends; in reported tests it clears at downlock.",
       "upgradeSource": {
         "checklistBytes": 664775,
         "checklistSha256": "71395d82f831cf12e771abf58775dbd34d6685b3baf5ed33908d7fce4cf99e1c",
@@ -263,7 +262,7 @@
       "approved": true,
       "date": "2026-12-03",
       "summary": "Initial public Android release of A350 Dynamics, extending the purchased A350-1000 DLC with interconnected aircraft systems.",
-      "notes": "The initial public version introduced the combined original-plus-custom ECAM checklist through the One-Step Patcher. Early development forum posts about missing indications do not describe the tested public release. The purchased A350 DLC remains unchanged.",
+      "notes": "The initial public version introduced the combined original-plus-custom ECAM checklist through the One-Step Patcher. The purchased A350 DLC remains unchanged.",
       "displayName": "A350 Dynamics v1.0",
       "changes": {
         "added": [
@@ -278,7 +277,6 @@
         "improved": [],
         "fixed": []
       },
-      "knownBehavior": "During gravity gear extension, L/G NOT LOCKED DOWN and its ECAM procedure may appear briefly while the nose gear is extending. In reported tests, they clear once the nose gear reaches downlock.",
       "catalogDownload": false,
       "upgradeSource": {
         "checklistBytes": 664775,

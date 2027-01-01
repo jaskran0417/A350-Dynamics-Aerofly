@@ -112,11 +112,6 @@ function makeReleaseBody(release){
     for(const entry of entries)list.append(el('li','',entry));
     section.append(list);body.append(section);
   }
-  if(release.knownBehavior){
-    const note=el('p','release-known');
-    note.append(el('strong','','Known behavior: '),document.createTextNode(release.knownBehavior));
-    body.append(note);
-  }
   if(release.notes)body.append(el('p','release-notes',release.notes));
   return body;
 }
@@ -162,7 +157,6 @@ function buildCard(release,isLatest,latest){
   headingText.append(el('h3','',release.displayName),el('p','version-date','Published '+release.date+' · Android'));
   heading.append(headingText,el('span','release-tag',isLatest?'Current release':'Previous release'));
   card.append(heading,el('p','release-summary',release.summary));
-  if(release.knownBehavior)card.append(el('p','release-known','Known behavior: '+release.knownBehavior));
   const actions=el('div','release-actions');
   const info=el('a','btn btn-glass','View release notes');
   info.href='#release/'+encodeURIComponent(release.version);
@@ -198,7 +192,7 @@ export async function renderReleaseCatalog(){
     const current=list[0];
     status.textContent='Current public release · '+catalog.latest;
     title.textContent=current.displayName;
-    intro.textContent='Public version history, features, changes and known behaviors.';
+    intro.textContent='Public version history, features and changes.';
     const home=document.getElementById('home-status');
     if(home)home.textContent='Free · '+catalog.latest+' Released';
     const announcement=document.getElementById('home-release-announcement');
