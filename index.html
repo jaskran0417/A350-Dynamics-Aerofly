@@ -2051,6 +2051,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
           history.pushState({a350Page:href}, "", href);
         }
         routeTo(href);
+        window.dispatchEvent(new Event("a350-routechange"));
       });
 
       window.addEventListener("popstate", () => routeTo(location.hash || "#index", {historyEvent:true}));
@@ -2916,6 +2917,6 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
   </span>
   <button id="builder-toast-close" class="builder-toast-close" type="button" aria-label="Dismiss notification">×</button>
 </div>
-<script type="module" src="./builder.mjs?rev=20270101-v121-release"></script>
+<script type="module" src="./builder.mjs?rev=20270101-v121-release-nav"></script>
 </body>
 </html>

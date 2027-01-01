@@ -217,5 +217,6 @@ export async function renderReleaseCatalog(){
 if(typeof window!=='undefined'){
   window.addEventListener('popstate',renderReleaseDetail);
   window.addEventListener('hashchange',renderReleaseDetail);
+  window.addEventListener('a350-routechange',renderReleaseDetail);
 }
 if(typeof document!=='undefined'&&document.getElementById('release-list'))renderReleaseCatalog();
