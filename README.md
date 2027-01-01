@@ -12,7 +12,7 @@ A350 Dynamics v1.2.1 is the latest public Android systems extension. The public 
 
 ## Supported platform and original files
 
-**Android only.** A350 Dynamics v1.2.1 is intended for Aerofly FS Global on Android. **Do not download or install this release for PC or iOS.** This project does not promote, endorse, recommend or provide instructions for modifying, patching, replacing or redistributing original Aerofly application or DLC files on any platform. The supported Android procedure uses a separate optional override TME alongside the unchanged purchased A350-1000 DLC.
+**Android only.** A350 Dynamics v1.2.1 is intended for Aerofly FS Global on Android.This project does not promote, endorse, recommend or provide instructions for modifying, patching, replacing or redistributing original Aerofly application or DLC files on any platform. The supported Android procedure uses a separate optional override TME alongside the unchanged purchased A350-1000 DLC.
 
 ## Usage & Redistribution
 
