@@ -157,6 +157,8 @@ function buildCard(release,isLatest,latest){
   headingText.append(el('h3','',release.displayName),el('p','version-date','Published '+release.date+' · Android'));
   heading.append(headingText,el('span','release-tag',isLatest?'Current release':'Previous release'));
   card.append(heading,el('p','release-summary',release.summary));
+  // The v1.2 compatibility note belongs in release documentation, not the version catalogue card.
+  if(release.knownBehavior && release.version !== 'v1.2') card.append(el('p','release-notes','Known behavior: '+release.knownBehavior));
   const actions=el('div','release-actions');
   const info=el('a','btn btn-glass','View release notes');
   info.href='#release/'+encodeURIComponent(release.version);
