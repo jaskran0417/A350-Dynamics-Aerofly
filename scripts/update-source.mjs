@@ -2,7 +2,7 @@
 // No original or merged checklist is fetched from the website.
 import {readChecklist,sha256} from './checklist.mjs?rev=20270101-v121-release';
 import {readDirectory,extract} from './archive.mjs?rev=20270101-v121-release';
-import {sha256File} from './sha256-file.mjs?rev=20270101-v121-release';
+import {sha256File} from './sha256-file.mjs?rev=20270101-v121-webcrypto';
 
 const TARGET='dlc_aircraft_a350_1000/aircraft/a350_1000/checklist.tmc';
 const MAX_PREVIOUS_TME=64*1024*1024;

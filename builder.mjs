@@ -1,7 +1,7 @@
 // Latest-release-only browser builder; source requirements come from the release manifest.
 import {getReleaseCatalog,readManifest} from './releases.mjs?rev=20270101-v12-catalog-targeted';
 import {readPatch,reconstruct,sha256,prettyBytes} from './scripts/checklist.mjs?rev=20270101-v121-release';
-import {inspectInput} from './scripts/update-source.mjs?rev=20270101-v121-release';
+import {inspectInput} from './scripts/update-source.mjs?rev=20270101-v121-webcrypto';
 import {assembleMod} from './scripts/archive.mjs?rev=20270101-v121-release';
 
 const $=id=>document.getElementById(id);
