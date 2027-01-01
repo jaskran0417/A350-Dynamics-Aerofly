@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "version": "v1.2.1",
+  "sourceMode": "original-dlc-only",
+  "originalDlcBytes": 281260279,
+  "originalDlcSha256": "a4c4f1c57a03454601746cf35ec3e81d09ee3e6549dbaf3b5c84605d262520a5",
+  "patchFile": "checklist.tmcpatch.json",
+  "coreFile": "jaskran_350_ADV1.2.1_CORE_ONLY.tme",
+  "finalName": "Jaskran_A350_ADV_v1.2.1.tme",
+  "targetPath": "dlc_aircraft_a350_1000/aircraft/a350_1000/checklist.tmc",
+  "originalBytes": 409366,
+  "originalSha256": "014a330f75dc4c3099ee33923ea5ba1594db89baa264c33a0819269203318f60",
+  "outputBytes": 761638,
+  "outputSha256": "8eb682c67849b08eb905698c37c697dcc03d2d8afaf6f6bdafcd99fb81348b92",
+  "patchBytes": 500242,
+  "patchSha256": "c3784d3d35126758e0f6f8e88c58246ebcd4d7abe95b1cd693065ea195043a4b",
+  "coreBytes": 221340,
+  "coreSha256": "80af8532f1f0ce86cff0d9f685464f8e35499f11278cc94a656b4ac96e2ed4d3",
+  "coreEntries": 18,
+  "finalEntries": 20,
+  "copilot": {
+    "targetPath": "dlc_aircraft_a350_1000/aircraft/a350_1000/copilot.tmc",
+    "patchFile": "copilot.tmcpatch.json",
+    "originalBytes": 7612,
+    "originalSha256": "16b78d933197699485130f09a3d40abd367be0e94ba4f004ba9719b459713152",
+    "outputBytes": 8140,
+    "outputSha256": "e4002fa230f4fdc1e223d9a8645d43fff8900f6fa4f78290b14fc8373c22aa67",
+    "patchBytes": 1114,
+    "patchSha256": "cb7bc452fb1253eae33dfe4a47f402ea4deac2945388c4fad414604e325793bd"
+  }
+}

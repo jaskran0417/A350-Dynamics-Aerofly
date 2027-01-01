@@ -93,21 +93,31 @@ async function compress(bytes){
   catch{fail('This browser does not support ZIP DEFLATE compression. Use an up-to-date Chrome or Edge browser.');}
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
-export async function assembleMod(coreBytes,checklist,manifest){
+export async function assembleMod(coreBytes,checklist,manifest,copilot=null){
   ensure(coreBytes.length===manifest.coreBytes&&await sha256(coreBytes)===manifest.coreSha256,'Core package integrity check failed.');
-  ensure(checklist.length===manifest.outputBytes&&await sha256(checklist)===manifest.outputSha256,'Checklist verification failed.');
+  const files=[{path:manifest.targetPath,bytes:checklist,size:manifest.outputBytes,hash:manifest.outputSha256}];
+  if(manifest.schemaVersion===2){
+    ensure(copilot instanceof Uint8Array&&manifest.copilot,'Co-pilot data is required for this release.');
+    files.push({path:manifest.copilot.targetPath,bytes:copilot,size:manifest.copilot.outputBytes,hash:manifest.copilot.outputSha256});
+  }
+  for(const f of files)ensure(f.bytes instanceof Uint8Array&&f.bytes.length===f.size&&await sha256(f.bytes)===f.hash,'Generated TMC verification failed: '+f.path);
   const core=new Blob([coreBytes]),dir=await readDirectory(core);
-  ensure(dir.entries.size===manifest.coreEntries&&!dir.entries.has(manifest.targetPath),'Unexpected core archive contents.');
-  const packed=await compress(checklist),crc=crc32(checklist),local=localHeader(manifest.targetPath,packed.length,checklist.length,crc,8);
-  const central=centralHeader(manifest.targetPath,packed.length,checklist.length,crc,dir.offset,8);
-  const end=endHeader(dir.entries.size+1,dir.size+central.length,dir.offset+local.length+packed.length);
-  const result=new Blob([core.slice(0,dir.offset),local,packed,dir.bytes,central,end],{type:'application/octet-stream'});
+  ensure(dir.entries.size===manifest.coreEntries&&new Set(files.map(f=>f.path)).size===files.length&&files.every(f=>!dir.entries.has(f.path)),'Unexpected core archive contents.');
+  const locals=[],centrals=[];let offset=dir.offset;
+  for(const f of files){
+    const packed=await compress(f.bytes),crc=crc32(f.bytes),local=localHeader(f.path,packed.length,f.size,crc,8);
+    locals.push(local,packed);centrals.push(centralHeader(f.path,packed.length,f.size,crc,offset,8));offset+=local.length+packed.length;
+  }
+  const end=endHeader(dir.entries.size+files.length,dir.size+centrals.reduce((a,x)=>a+x.length,0),offset);
+  const result=new Blob([core.slice(0,dir.offset),...locals,dir.bytes,...centrals,end],{type:'application/octet-stream'});
   const final=await readDirectory(result);
-  ensure(final.entries.size===manifest.finalEntries&&final.entries.size===dir.entries.size+1,'Final archive membership mismatch.');
+  ensure(final.entries.size===manifest.finalEntries&&final.entries.size===dir.entries.size+files.length,'Final archive membership mismatch.');
   for(const [name,e] of dir.entries){
     const f=final.entries.get(name);ensure(f&&f.crc===e.crc&&f.compressed===e.compressed&&f.uncompressed===e.uncompressed&&f.local===e.local&&f.method===e.method,'Core entry was changed: '+name);
   }
-  const check=await extract(result,final,manifest.targetPath,manifest.outputBytes);
-  ensure(await sha256(check)===manifest.outputSha256,'Final TME checklist verification failed.');
+  for(const f of files){
+    const check=await extract(result,final,f.path,f.size);
+    ensure(await sha256(check)===f.hash,'Final TME verification failed: '+f.path);
+  }
   return result;
 }

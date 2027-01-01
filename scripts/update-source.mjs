@@ -1,7 +1,8 @@
 // Verify user-provided original checklist or a complete previously published mod.
 // No original or merged checklist is fetched from the website.
-import {readChecklist,sha256} from './checklist.mjs';
-import {readDirectory,extract} from './archive.mjs';
+import {readChecklist,sha256} from './checklist.mjs?rev=20270101-v121-release';
+import {readDirectory,extract} from './archive.mjs?rev=20270101-v121-release';
+import {sha256File} from './sha256-file.mjs?rev=20270101-v121-release';
 
 const TARGET='dlc_aircraft_a350_1000/aircraft/a350_1000/checklist.tmc';
 const MAX_PREVIOUS_TME=64*1024*1024;
@@ -27,7 +28,21 @@ async function verifyPreviousTme(file,previous,checklist) {
   }
   return true;
 }
-export async function inspectInput(file,manifest,catalog) {
+export async function inspectInput(file,manifest,catalog,onProgress) {
+  if(manifest.schemaVersion===2){
+    if(!(file instanceof Blob)||file.size!==manifest.originalDlcBytes){
+      if(/\.tmc$/i.test(file?.name||''))throw Error('This release requires the complete original A350 DLC. An extracted checklist or co-pilot file is not sufficient.');
+      if(/A350.*ADV|A350.*Dynamics/i.test(file?.name||''))throw Error('Previous A350 Dynamics packages are not supported as source files for this release. Select the complete original purchased A350 DLC.');
+      throw Error('Select the complete supported original purchased A350 DLC (dlc_aircraft_a350_1000.tme). Previous mods and extracted checklist files are not accepted.');
+    }
+    if(await sha256File(file,onProgress)!==manifest.originalDlcSha256)throw Error('The original DLC SHA-256 does not match the supported revision. Select the supported untouched purchased A350 DLC. If Aerofly has updated beyond the supported revision, wait for a compatible mod update.');
+    const dir=await readDirectory(file);
+    const bytes=await extract(file,dir,manifest.targetPath,manifest.originalBytes);
+    const copilot=await extract(file,dir,manifest.copilot.targetPath,manifest.copilot.originalBytes);
+    const sha=await sha256(bytes),copilotSha=await sha256(copilot);
+    if(sha!==manifest.originalSha256||copilotSha!==manifest.copilot.originalSha256)throw Error('Original DLC TMC verification failed.');
+    return {type:'original',bytes,sha,copilot,copilotSha,version:null,name:file.name||'Original A350 DLC'};
+  }
   const c=await readChecklist(file);
   if(c.bytes.length===manifest.originalBytes&&c.sha===manifest.originalSha256){
     return {type:'original',bytes:c.bytes,sha:c.sha,version:null,name:file.name||'Original A350 checklist'};

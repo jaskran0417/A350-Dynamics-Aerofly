@@ -32,7 +32,7 @@ function validUpgradePatches(m){
 }
 
 export function validateManifest(m,version){
-  if(!m||m.schemaVersion!==1||m.version!==version||!safeSegment(version)||
+  if(!m||![1,2].includes(m.schemaVersion)||m.version!==version||!safeSegment(version)||
     !fileName(m.patchFile)||!m.patchFile.endsWith('.tmcpatch.json')||
     !fileName(m.coreFile)||!m.coreFile.endsWith('.tme')||
     !fileName(m.finalName)||!m.finalName.endsWith('.tme')||
@@ -40,8 +40,18 @@ export function validateManifest(m,version){
     !['originalSha256','outputSha256','patchSha256','coreSha256'].every(k=>hash(m[k]))||
     !size(m.originalBytes,4194304)||!size(m.outputBytes,2097152)||
     !size(m.patchBytes,25165824)||!size(m.coreBytes,52428800)||
-    !size(m.coreEntries,4998)||m.finalEntries!==m.coreEntries+1||!validUpgradePatches(m)){
+    !size(m.coreEntries,4998)||m.finalEntries!==m.coreEntries+(m.schemaVersion===2?2:1)||!validUpgradePatches(m)){
     throw Error('Invalid release metadata. Contact the maintainer.');
+  }
+  if(m.schemaVersion===2){
+    const c=m.copilot;
+    if(m.sourceMode!=='original-dlc-only'||!size(m.originalDlcBytes,2147483648)||!hash(m.originalDlcSha256)||
+       m.upgradePatches!==undefined||!c||c.targetPath!=='dlc_aircraft_a350_1000/aircraft/a350_1000/copilot.tmc'||
+       !fileName(c.patchFile)||!c.patchFile.endsWith('.tmcpatch.json')||c.patchFile===m.patchFile||
+       !size(c.originalBytes,4194304)||!size(c.outputBytes,2097152)||!size(c.patchBytes,25165824)||
+       ![c.originalSha256,c.outputSha256,c.patchSha256].every(hash)){
+      throw Error('Invalid original-DLC or co-pilot release metadata. Contact the maintainer.');
+    }
   }
   return m;
 }
@@ -191,6 +201,10 @@ export async function renderReleaseCatalog(){
     intro.textContent='Public version history, features, changes and known behaviors.';
     const home=document.getElementById('home-status');
     if(home)home.textContent='Free · '+catalog.latest+' Released';
+    const announcement=document.getElementById('home-release-announcement');
+    if(announcement)announcement.textContent=current.displayName+' is now available.';
+    const releaseLink=document.getElementById('home-release-link');
+    if(releaseLink)releaseLink.href='#release/'+encodeURIComponent(catalog.latest);
     for(const release of list)listNode.append(buildCard(release,release.version===catalog.latest,catalog.latest));
     await renderReleaseDetail();
   }catch{

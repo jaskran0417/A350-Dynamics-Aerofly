@@ -108,18 +108,18 @@ function splitLinesExact(s){return s.match(/[^\n]*\n|[^\n]+$/g)||[];}
 function eachLine(b,fn){let s=0;for(let i=0;i<b.length;i++){if(b[i]===10){fn(s,i+1);s=i+1;}}if(s<b.length)fn(s,b.length);}
 function b64encode(b){let parts=[];for(let i=0;i<b.length;i+=16384)parts.push(String.fromCharCode(...b.subarray(i,i+16384)));return btoa(parts.join(''));}
 function b64decode(s,remaining){ensure(typeof s==='string'&&s.length<=4*Math.ceil(remaining/3)&&/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(s),'Invalid or oversized literal encoding.');const raw=atob(s);ensure(raw.length>0&&raw.length<=remaining,'Literal exceeds output size.');return Uint8Array.from(raw,x=>x.charCodeAt(0));}
-function validatedPatch(p){
+function validatedPatch(p,target=TARGET){
  ensure(p&&p.format==='aerofly-tmc-patch'&&(p.schemaVersion===1||p.schemaVersion===2),'Unsupported JSON patch format/schema.');
- ensure(p.targetFile===TARGET,'Patch does not target the A350 checklist path.');
+ ensure([TARGET,'dlc_aircraft_a350_1000/aircraft/a350_1000/copilot.tmc'].includes(target)&&p.targetFile===target,'Patch does not target the expected A350 TMC path.');
  const v=p.verification;
  ensure(v&&[v.originalSha256,v.outputSha256].every(s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)),'Patch must include original and output SHA-256.');
  ensure([v.originalBytes,v.outputBytes].every(n=>Number.isInteger(n)&&n>0&&n<=MAX_CHECKLIST),'Invalid original or output size.');
  ensure(Array.isArray(p.ops)&&p.ops.length<=MAX_OPS,'Invalid operations list.');
  return p;
 }
-async function readPatch(file){ensure(file instanceof Blob&&file.size>0&&file.size<=MAX_JSON,'Select a valid JSON patch (max. 24 MiB).');let p;try{p=JSON.parse(await file.text());}catch{fail('Invalid JSON document.');}return validatedPatch(p);}
-async function reconstruct(base,p,knownHash){
- p=validatedPatch(p);const v=p.verification;
+async function readPatch(file,target=TARGET){ensure(file instanceof Blob&&file.size>0&&file.size<=MAX_JSON,'Select a valid JSON patch (max. 24 MiB).');let p;try{p=JSON.parse(await file.text());}catch{fail('Invalid JSON document.');}return validatedPatch(p,target);}
+async function reconstruct(base,p,knownHash,target=TARGET){
+ p=validatedPatch(p,target);const v=p.verification;
  ensure(base.length===v.originalBytes&&(knownHash||await sha256(base))===v.originalSha256,'Original checksum mismatch. Use the exact original DLC checklist; no output produced.');
  let result=new Uint8Array(v.outputBytes),pos=0;
  function emit(b){ensure(b.length<=result.length-pos,'Patch exceeds expected output size.');result.set(b,pos);pos+=b.length;}

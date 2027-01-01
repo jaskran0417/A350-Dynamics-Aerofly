@@ -787,7 +787,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
         <a href="#downloads">Releases<span>Versions &amp; changelog</span></a>
         <a href="#support">Support<span>FAQ &amp; forum</span></a>
         <a href="#credits">Credits<span>Thanks &amp; sources</span></a>
-        <a href="#patcher" class="drawer-cta">Checklist Builder<span>Build the latest TME locally</span></a>
+        <a href="#patcher" class="drawer-cta">One-Step Patcher<span>Build the latest TME locally</span></a>
       </div>
     </nav>
   </header>
@@ -809,7 +809,8 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
               <a class="btn btn-glass" href="#installation">Installation Guide</a>
               <a class="btn btn-subtle" href="#patcher">One-Step Patcher</a>
             </div>
-        <p class="eng-note" style="margin-top:14px;"><strong>Android-only download:</strong> A350 Dynamics v1.2 is intended for Aerofly FS Global on Android. Do not download this package for PC or iOS. Do not modify original simulator or purchased DLC files on any platform.</p>
+            <p class="eng-note" style="margin-top:14px;"><strong id="home-release-announcement">A350 Dynamics v1.2.1 is now available.</strong> <a id="home-release-link" class="eng-continue" href="#release/v1.2.1">Read what’s new ↗</a></p>
+        <p class="eng-note" style="margin-top:14px;"><strong>Android-only download:</strong> A350 Dynamics v1.2.1 is intended for Aerofly FS Global on Android. Do not download this package for PC or iOS. Do not modify original simulator or purchased DLC files on any platform.</p>
           </div>
 
           <div class="telemetry-strip">
@@ -823,11 +824,11 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
             </div>
             <div class="telemetry-cell">
               <small>Required Base</small>
-              <strong>Purchased A350-1000 DLC</strong>
+              <strong>Latest supported purchased A350-1000 DLC</strong>
             </div>
             <div class="telemetry-cell">
               <small>Release</small>
-              <strong id="home-status">Free · v1.2 Released</strong>
+              <strong id="home-status">Free · v1.2.1 Released</strong>
             </div>
           </div>
         </div>
@@ -849,8 +850,8 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
           <div class="dev-body">
             <p>Hi, I'm Jaskran. I started this project because I wanted to understand what happens behind the A350's displays. IPACS has already given us the aircraft; my work is about connecting more of its systems so a change in one place has a consequence somewhere else.</p>
             <p>What began with fuel consumption has grown into tanks, collectors, pumps, valves and engine feed; hydraulic pressure and brake accumulators; electrical supply; landing-gear behavior; and ECAM messages linked to those conditions. I've spent a lot of time testing where these systems meet, because a convincing indication isn't enough if the physical logic behind it is wrong.</p>
-            <p>A350 Dynamics is publicly available for Aerofly FS Global on Android. Version 1.2 restores compatibility with the updated Aerofly A350 DLC while preserving the Cold &amp; Dark control-surface resting positions and EFOB prediction correction introduced in v1.1. Thanks to everyone who shared recordings, reported issues and followed the forum thread. The mod will remain free and continue receiving refinements based on community feedback. The One-Step Patcher builds the complete optional TME using your own original A350 checklist without modifying your purchased DLC.</p>
-            <p><strong>Important release clarification:</strong> Earlier posts in my forum thread describe development-stage tests, including custom ECAM indications that did not appear at that time. Those reports do not describe the current public release. The original v1.0 systems have since been implemented and connected, and the custom ECAM warnings, cautions, memos and procedures are included and working in the released package under their applicable conditions. They are not intended to remain visible during normal operation.</p>
+            <p>A350 Dynamics v1.2.1 is now available for Aerofly FS Global on Android. This release expands and refines aircraft systems, ECAM indications and procedures, fuel management, APU and pneumatic behavior, electrical dependencies, and ground handling. Thanks to everyone who shared recordings, reported issues and followed the forum thread. The mod will remain free and continue receiving refinements based on community feedback. The One-Step Patcher builds the complete optional TME using your own latest purchased A350 DLC without modifying it.</p>
+            <p><strong>Important release clarification:</strong> Earlier posts in my forum thread describe development-stage tests, including custom ECAM indications that did not appear at that time. Those reports do not describe the current public release. The original v1.0 systems have since been implemented and connected, and custom ECAM warnings, cautions, memos and procedures are integrated into the released package for their corresponding simulated conditions. They are not intended to remain visible during normal operation.</p>
           </div>
           <div class="dev-signoff">
             <span>— Jaskran (jashan0076)</span>
@@ -869,9 +870,9 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
             <a class="eng-continue" href="#systems/comparison">Explore the engineering differences <span aria-hidden="true">↗</span></a>
           </div>
           <div class="eng-home-metrics" aria-label="Selected native source additions">
-            <div><strong>206</strong><span>fuel pressure / flow taps</span></div>
+            <div><strong>31</strong><span>physical fuel rails</span></div>
             <div><strong>12</strong><span>brake chamber circuits</span></div>
-            <div><strong>227</strong><span>primary ECAM alerts</span></div>
+            <div><strong>254</strong><span>primary ECAM alerts</span></div>
             <div><strong>75</strong><span>secondary ECAM memos</span></div>
           </div>
         </div>
@@ -983,7 +984,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
                 <span class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
               </div>
               <h3>ECAM, Fire Loops, Doors &amp; States</h3>
-              <p>Expanded ECAM abnormal &amp; manual sim-review checklists, ENG 1/2 &amp; APU Loop A/B fire tests, MLG Bay Fire warning, individual cabin &amp; cargo door cautions, EFB-facing ISA thermal &amp; G-force data signals (separate EFB add-on not included), and synchronized flight-state initializers.</p>
+              <p>Expanded ECAM abnormal &amp; manual sim-review checklists, ENG 1/2 &amp; APU Loop A/B fire tests, MLG Bay Fire warning, individual cabin &amp; cargo door cautions, and synchronized flight-state initializers.</p>
               <div class="feature-metrics"><span class="tag">Loop A/B Fire</span><span class="tag">Cabin &amp; Cargo</span><span class="tag">Flight States</span></div>
               <a class="feature-link" href="#systems/ecam">Explore ECAM →</a>
             </article>
@@ -1000,8 +1001,8 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
           <div>
             <span class="eyebrow"><span class="eyebrow-dot"></span>One-Step Full-Override Installation</span>
             <h2>One single TME. Original DLC untouched.</h2>
-            <p>Upload your unmodified <span class="mono" style="color:var(--cyan);">checklist.tmc</span> from your purchased DLC once. The browser patcher merges both the original and custom checklists and packs the complete override mod into <strong>one single full-override <span class="mono" style="color:var(--cyan);">.tme</span> package</strong>.</p>
-            <p style="margin-top:11px;">Drop only that one file into your Aerofly files folder—no separate patched checklist file needed.</p>
+            <p>Select your complete, unmodified <span class="mono" style="color:var(--cyan);">dlc_aircraft_a350_1000.tme</span>. The browser reconstructs the checklist and co-pilot settings locally and packs the optional mod into <strong>one single <span class="mono" style="color:var(--cyan);">.tme</span> package</strong>.</p>
+            <p style="margin-top:11px;">Drop only that one file into your Aerofly files folder—no separate patched checklist or co-pilot file needed.</p>
             <div class="path-bar">
               <code>Android/data/com.aerofly.aeroflyfsg1/files/</code>
               <button type="button" class="copy-btn" data-copy="Android/data/com.aerofly.aeroflyfsg1/files/">Copy</button>
@@ -1052,22 +1053,22 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
             <p>IPACS provides the A350, its flight deck, existing displays and flight management. My Android extension adds interconnected native models behind selected systems. The figures here are counted from the actual aircraft source, not invented percentages of realism.</p>
             <div class="eng-topline">
               <div class="eng-number"><strong>9</strong><span>fuel pumps</span></div>
-              <div class="eng-number"><strong>29</strong><span>fuel rails</span></div>
+              <div class="eng-number"><strong>31</strong><span>fuel rails</span></div>
               <div class="eng-number"><strong>41</strong><span>hydraulic lines</span></div>
-              <div class="eng-number"><strong>227</strong><span>ECAM primary alerts</span></div>
+              <div class="eng-number"><strong>254</strong><span>ECAM primary alerts</span></div>
             </div>
             <div class="eng-table-wrap">
               <table class="eng-table" aria-label="Comparison of native physical components in the original DLC and A350 Dynamics">
                 <thead><tr><th scope="col">Native object type</th><th scope="col">Original DLC</th><th scope="col">A350 Dynamics</th></tr></thead>
                 <tbody>
                   <tr><td>Physical fuel pumps</td><td>0</td><td><strong>9</strong></td></tr>
-                  <tr><td>Fuel rails / pressure reservoirs</td><td>0</td><td><strong>29</strong></td></tr>
-                  <tr><td>Physical fuel valves</td><td>0</td><td><strong>40</strong></td></tr>
-                  <tr><td>Fuel-flow consumers</td><td>0</td><td><strong>5</strong></td></tr>
+                  <tr><td>Fuel rails / pressure reservoirs</td><td>0</td><td><strong>31</strong></td></tr>
+                  <tr><td>Physical fuel valves</td><td>0</td><td><strong>44</strong></td></tr>
+                  <tr><td>Fuel-flow consumers</td><td>0</td><td><strong>6</strong></td></tr>
                   <tr><td>Hydraulic lines / valves</td><td>0 / 0</td><td><strong>41 / 67</strong></td></tr>
                   <tr><td>Hydraulic actuators / gas accumulators</td><td>0 / 0</td><td><strong>34 / 4</strong></td></tr>
                   <tr><td>Electrical generators / buses</td><td>7 / 27</td><td><strong>8 / 28</strong></td></tr>
-                  <tr><td>Abnormal ECAM procedures</td><td>184</td><td><strong>227</strong></td></tr>
+                  <tr><td>Registered primary ECAM messages</td><td>184</td><td><strong>254</strong></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1132,7 +1133,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
               <span class="eng-kicker">Beyond fuel quantity</span>
               <h3>A tank number is not an engine supply.</h3>
               <p>The stock aircraft can display fuel, but the extension builds a separate physical delivery network. Pumps and valves see pressure, collector boxes hold their own mass, and the feed system determines whether there is enough liquid for an engine to burn.</p>
-              <div class="eng-chipline"><span>9 physical tanks</span><span>9 pumps</span><span>29 rails</span><span>40 valves</span><span>5 consumers</span></div>
+              <div class="eng-chipline"><span>9 physical tanks</span><span>9 pumps</span><span>31 rails</span><span>44 valves</span><span>6 consumers</span></div>
             </div>
           </section>
 
@@ -1289,7 +1290,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
               <div class="eng-chipline"><span>8 generator definitions</span><span>28 bus definitions</span><span>6 native electric motors</span><span>RAT power path</span></div>
               <div class="eng-story"><span class="eng-story-icon" aria-hidden="true">↗</span><div><strong>A source being selected is not the same as a load being powered</strong><p>The important connection is whether the selected source energizes the relevant bus and whether a particular motor or controller receives usable power.</p></div></div>
               <div class="eng-split">
-                <article class="eng-detail"><span class="eng-tag">Emergency generation</span><h3>RAT and alternate electrical supply</h3><p>The RAT path has a modeled drive, generator and bus connection. Availability depends on deployment, the drive state and downstream electrical conditions.</p></article>
+                <article class="eng-detail"><span class="eng-tag">Emergency generation</span><h3>RAT and alternate electrical supply</h3><p>The RAT path has a modeled drive, generator and bus connection. Availability depends on deployment, the drive state and downstream electrical conditions. SEC2 can use the qualified emergency DC supply when normal DC power is unavailable; actual source availability still determines computer power.</p></article>
                 <article class="eng-detail"><span class="eng-tag">Battery management</span><h3>Charge and load matter</h3><p>The electrical source includes battery-state, temperature/readiness and load-dependent control inputs. Emergency power is treated as a supply problem, not just overhead lamp graphics.</p></article>
               </div>
             </div>
@@ -1423,7 +1424,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
           <section id="ecam">
             <span class="eyebrow"><span class="eyebrow-dot"></span>12 / ECAM, Fire Loops, Avionics &amp; Flight States</span>
             <h2>ECAM, Fire Detection, Avionics &amp; States</h2>
-            <p>Includes automatic power-up fire lamp checks and independent Loop A/B test phases for ENG 1, ENG 2, and APU, <span class="mono" style="color:var(--red);">MLG BAY FIRE</span>, individual cabin &amp; cargo door cautions, involuntary AP &amp; A/THR disconnect warnings, the original A350 GPWS terrain and PULL UP alerts, inoperative WXR/TCAS/ADS-B/Autoland tracking, EFB-facing ISA thermal &amp; G-force data signals (separate EFB add-on not included), and dedicated state initializers (Cold, Start, Clean, Takeoff, Landing, Flaps, Gear).</p>
+            <p>Includes automatic power-up fire lamp checks and independent Loop A/B test phases for ENG 1, ENG 2, and APU, <span class="mono" style="color:var(--red);">MLG BAY FIRE</span>, individual cabin &amp; cargo door cautions, involuntary AP &amp; A/THR disconnect warnings, the original A350 GPWS terrain and PULL UP alerts, inoperative WXR/TCAS/ADS-B/Autoland tracking, and dedicated state initializers (Cold, Start, Clean, Takeoff, Landing, Flaps, Gear).</p>
 
             <p class="eng-note">Selected examples from the current flight-warning computer, not the full registered message or checklist directory. Green memo and red/amber severity categories are kept distinct.</p>
             <p class="eng-note"><strong>ECAM functionality in public releases:</strong> The old missing-message problem discussed during early development was addressed before public release. The One-Step Patcher builds a complete TME containing the original A350 checklist together with the mod's additional ECAM definitions. Custom warnings, cautions, memos and procedures are active and appear when their corresponding simulated conditions are met; no separate checklist installation is required.</p>
@@ -1441,7 +1442,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
               <span class="eng-kicker">A much larger fault-procedure system</span>
               <h3>ECAM has to understand what happened.</h3>
               <p>Warnings are driven by electrical, fuel, hydraulic, flight-control and mechanical states. Different conditions have different priorities and acknowledgements; an advisory is not treated like an urgent red warning.</p>
-              <div class="eng-chipline"><span>227 primary alerts</span><span>75 secondary memos</span><span>1,418 abnormal rows</span><span>11 individual door cautions</span></div>
+              <div class="eng-chipline"><span>254 primary messages</span><span>75 secondary memos</span><span>1,640 abnormal checklist items</span><span>11 individual door cautions</span></div>
               <div class="eng-feature-grid">
                 <article class="eng-feature"><span class="eng-index">Fire protection</span><h3>Engine and APU test loops</h3><p>Separate Loop A/B fire-test stages, engine/APU warning conditions and lamp indications are represented, instead of one unconditional test-light state.</p></article>
                 <article class="eng-feature"><span class="eng-index">Flight deck warnings</span><h3>Autoflight and GPWS</h3><p>Additional AP/A/THR disconnect conditions integrate into the warning system. The aircraft inherits the original simulator GPWS terrain and PULL UP logic and audio; separate ECAM extensions do not replace those native warnings.</p></article>
@@ -1461,8 +1462,8 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
               <div class="eng-path-step"><b>04</b><strong>Checklist response</strong><span>Sensed lines, manual crew actions, CLR/RECALL and applicable status</span></div>
             </div>
             <div class="eng-split">
-              <article class="eng-detail"><span class="eng-tag">Alerts</span><h3>25 red, 202 amber</h3><p>The installed flight-warning-computer registry has 227 primary alerts and 75 secondary memo entries. Actual order and severity are part of the model.</p></article>
-              <article class="eng-detail"><span class="eng-tag">Procedures</span><h3>1,418 abnormal checklist rows</h3><p>Abnormal checklists include sensed and manually acknowledged actions, information lines, limitations and conditional steps. The original normal checklists remain included.</p></article>
+              <article class="eng-detail"><span class="eng-tag">Alerts</span><h3>27 red, 226 amber, 1 level-1</h3><p>The installed flight-warning-computer registry has 254 primary messages and 75 secondary memo entries. Actual order and severity are part of the model.</p></article>
+              <article class="eng-detail"><span class="eng-tag">Procedures</span><h3>1,640 defined abnormal checklist items</h3><p>Counted from the abnormal checklist collection, including nested item definitions. Abnormal checklists include sensed and manually acknowledged actions, information lines, limitations and conditional steps. The original normal checklists remain included.</p></article>
             </div>
             <div class="eng-story"><span class="eng-story-icon" aria-hidden="true">✓</span><div><strong>Example: a door isn't simply open or closed</strong><p>An individual door caution considers the closed-and-locked indication and whether that state warrants a warning in the current aircraft context. The source includes eleven individually modeled door caution entries.</p></div></div>
             <p class="eng-note">GPWS terrain, PULL UP and SINK RATE logic and audio are inherited from the original A350 DLC. No separate terrain-prediction extension is included in this mod, and custom ECAM additions remain distinct from stock GPWS warnings.</p>
@@ -1504,7 +1505,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
           <div class="breadcrumb"><a href="#index">Overview</a> <span>/</span> <span>Installation Guide</span></div>
           <span class="eyebrow"><span class="eyebrow-dot"></span>Complete Android Illustrated Guide</span>
           <h1>Android installation guide</h1>
-          <p>First-time users can use the original purchased A350 checklist. Existing A350 Dynamics users can select their earlier complete mod TME instead, without extracting the original checklist again. The One-Step Patcher generates one complete TME for the latest release.</p>
+          <p>For new installations and updates, use the latest complete purchased A350 DLC. The One-Step Patcher generates one complete optional TME without extracting files manually or modifying the original DLC.</p>
         </div>
       </section>
 
@@ -1512,7 +1513,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
         <aside class="toc">
           <strong>Install Steps</strong>
           <a href="#installation/requirements">1 · Required Apps</a>
-          <a href="#installation/extract">2 · Original Checklist (new users)</a>
+          <a href="#installation/extract">2 · Locate Original DLC</a>
           <a href="#installation/build">3 · Build Latest Release</a>
           <a href="#installation/install">4 · Drop into Aerofly</a>
           <a href="#installation/remove">5 · Update or Remove</a>
@@ -1533,7 +1534,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
               </article>
               <article class="app-card">
                 <h3>ZArchiver</h3>
-                <p>Archive viewer used only to read inside <span class="mono" style="color:var(--cyan);">dlc_aircraft_a350_1000.tme</span> and copy out your unmodified <span class="mono" style="color:var(--cyan);">checklist.tmc</span>.</p>
+                <p>Optional archive viewer for browsing files. No archive extraction is needed for v1.2.1; use the complete original DLC.</p>
                 <p style="font-size:0.85rem;color:var(--muted);">Once your single full-override <span class="mono">.tme</span> is generated by the patcher, you'll use the Android system Files app in split screen to drop it into Aerofly.</p>
                 <a class="btn btn-subtle" style="margin-top:auto;" href="https://play.google.com/store/apps/details?id=ru.zdevs.zarchiver" target="_blank" rel="noopener noreferrer">Install ZArchiver · Google Play ↗</a>
               </article>
@@ -1541,8 +1542,8 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
           </section>
 
           <section id="extract">
-            <h2>2 · Original Checklist — First-Time Installations</h2>
-            <p class="eng-note"><strong>Already installed A350 Dynamics?</strong> Skip this entire original-checklist extraction section. Open the <a href="#patcher">One-Step Patcher</a> and select your previous complete A350 Dynamics <code>.tme</code> file to generate the newest full version. The original DLC remains untouched.</p>
+            <h2>2 · Locate the Original Purchased DLC</h2>
+            <p class="eng-note"><strong>For both new installs and updates:</strong> Use the complete, latest original purchased DLC, not an earlier A350 Dynamics mod or an extracted checklist. The original DLC remains untouched.</p>
             <p>Open <strong>Files</strong> from its shortcut and navigate to your installed A350-1000 DLC archive:</p>
             <div class="guide-inline-links" aria-label="Android apps used in the guide">
               <a href="https://play.google.com/store/apps/details?id=com.files.shortcut" target="_blank" rel="noopener noreferrer">Files Shortcut · Google Play ↗</a>
@@ -1552,8 +1553,10 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
               <code>Android/data/com.aerofly.aeroflyfsg1/files/dlc_aircraft_a350_1000.tme</code>
               <button type="button" class="copy-btn" data-copy="Android/data/com.aerofly.aeroflyfsg1/files/dlc_aircraft_a350_1000.tme">Copy Path</button>
             </div>
-            <p>Tap the archive and open it with <strong>ZArchiver</strong> to copy out only <span class="mono" style="color:var(--cyan);">checklist.tmc</span>. Never edit, delete, or move the original DLC.</p>
+            <p>Select this whole <span class="mono" style="color:var(--cyan);">dlc_aircraft_a350_1000.tme</span> in the patcher. If Android cannot access it from the browser picker, copy the complete archive to Downloads first. Never edit, delete, or move the original DLC.</p>
 
+            <details class="eng-note"><summary>Earlier installation method — v1.2 and earlier only</summary>
+            <p class="eng-note">This tutorial is retained for reference. The current v1.2.1 patcher requires the complete original DLC and does not accept extracted checklist files.</p>
             <div class="guide-steps">
               <article class="guide-step">
                 <figure><img loading="lazy" src="data:image/webp;base64,UklGRpIYAABXRUJQVlA4IIYYAABwzQCdASr0ASMEPlEmkUcjoaGhIJCYUHAKCWlu/HyZ+1/W/6YEdx8vCm0wEuA8gDgAP1A62TygNWW8ef1X8afBn+3f2j9hvPX8X+V/vf5Qf2PnS9I/7j+yepX8X+t33L+7/tR/fv3b+JP9J4W/F7+a9QL8i/jf91/LrhHdc8wL1o+e/73+zfk76C373/cf3P9zfrH/yvcA/kH9E/zf9x/ev/AfM3+98Lz1L2BP6L/bf+7/bfda/rv/d/j/yZ9wf5x/o//J/qvgM/nP9l/5P967boKFcPfT6qKkCpxEpQEIF/xoBHDVd2Lz+k/lSMIOxeUFJbp06bIxlVBuH0+7mU/IZRVWtvk9PwJi/dJgEYGl9Ka1v+U+qA2/vc7EijdqWwFSiuPX98IyuERjVV9kfj9J/qYwMz3idE95BButTuAsVGz9xh7DJTEIwZf6d740mo1ngA91Q3LDup0UC1IL8TonS3hQkh7DJIeNun5CzztBI1wzSzDuh1mW7X5v7kCu5ZqHRcgzQjitheiCOiehRmEydJ3H/lIQEBukF+J0T2UqutPh4R8TBsw2mA1kM4L2g1wiwZ1SXXfjDHSC/E6J8qxbp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dCdrMNZ5qcuXLly5cuXLly5cKP+PM0Hi242MI7a2Rqgc0IxNhS/W+YYLp06dOnTp06dOmxdKwEOuKfCPJTXziwC9WWb2X4nRPeGgQIECBAlIEGsyQIECBAgQIECBAgQFxUdRqNRqNRqNRqNRqNQWlo1lBakWWrVarVarVarVarVaq/eJ0RWpKsMVteyOCxyGXid+aCC/PMgbBCLZ2sevDJv+JAGVLAk6bzL6Nqeh0eQQeZWTXroGR0hFEJ4oYPvIBCqNwQkYxpbQxvTn+dOnQrfRuRy0IDmSpWGmTr0EFKyQ8FFeWLweJsauunDeTRKnACwYFT+cAEtTgJ3aOCcW6BCC7QXImMJayrPVAabg/iF/EjHZqux1zsHOE1sAvkQFlvdQd/3BE+4E/HRAooqS1AcJiHaK2/AQA1GBB8QLec9UjyDaISq2FGoIECA+HhFSpaYLc0kINYZBj5GoJ8vQmyLddiwOmSZSTEoXJW/8sy1jNxxFC1i0IRpnGfWHWXE8qMvQHBi6RZ8MW6dOnUu6PV6XJBDfIlO7YKBleU3ERHYMTMW9Dq1TGUMKNAC8Zxdq6sVIBFw0oZEhpgOE47BIxC+c6tmCcUMnZRZKHH/lunTp06dOnTp06eRAmFXTp06dOnTp05KYXlarVarVarVarVarUAb+hfOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06EAAD+/+poNh9YEFWxuR2rZUAQtf//Q9W8bxDGFyl6MkGw3edYxKh1u0GG7VexR3JoLgXt/lilzsetb+o2bkzWkF+wrq/iqoBfE5ekeMoFvQG12eWQYLiOKCFLaVhvtF/cc/E1jfvjoIYK7KYXZJRHp8q8j5nrv73eMdHNBprf3cyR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" alt="Original A350 DLC inside Aerofly files folder"></figure>
@@ -1573,7 +1576,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
               </article>
               <article class="guide-step">
                 <figure><img loading="lazy" src="./assets/checklist-in-downloads.jpg" alt="Pasting checklist.tmc into Downloads"></figure>
-                <div class="step-content"><span class="eyebrow">Step 5</span><h3>Save checklist.tmc in Downloads</h3><p>Copy the untouched <code>checklist.tmc</code> into <strong>Downloads</strong>, or another folder inside Downloads. Then select it in the browser patcher. Do not modify the original DLC.</p></div>
+                <div class="step-content"><span class="eyebrow">Step 5</span><h3>Save checklist.tmc in Downloads</h3><p>Copy the untouched <code>checklist.tmc</code> into <strong>Downloads</strong>, or another folder inside Downloads. This was a source for earlier releases only. Do not select it for v1.2.1 and do not modify the original DLC.</p></div>
               </article>
             </div>
 
@@ -1595,15 +1598,16 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
                 <p class="phone-tip">Loops automatically with zero media-player bars—tap the phone screen anytime to pause or resume.</p>
               </div>
             </div>
+            </details>
           </section>
 
           <section id="build">
             <h2>3 · Build the Latest Complete TME</h2>
-            <p>Open the One-Step Patcher and select either your original purchased A350 checklist/DLC or an earlier complete A350 Dynamics TME. Original input: the browser reconstructs the combined checklist. Previous mod input: it verifies the earlier package and reuses or upgrades its embedded combined checklist. Either way, the result is one complete <code>.tme</code> for the latest approved version. The selected file stays on your device.</p>
+            <p>Open the One-Step Patcher and select the latest unmodified original purchased A350 DLC. The browser checks its complete SHA-256 and reconstructs the checklist and co-pilot settings. The result is one complete optional <code>.tme</code>. The selected file stays on your device.</p>
             <div class="pipeline-steps">
-              <div class="pipe-step"><span>STEP 01</span><strong>Select Original or Earlier TME</strong><small>Verified locally in your browser—never uploaded to any server.</small></div>
-              <div class="pipe-step"><span>STEP 02</span><strong>Preserve or Merge Checklist</strong><small>Reuses the earlier combined checklist when compatible, or merges the original checklist with the custom procedures.</small></div>
-              <div class="pipe-step"><span>STEP 03</span><strong>Download 1 TME File</strong><small>Ready to install directly—no separate patched checklist file needed.</small></div>
+              <div class="pipe-step"><span>STEP 01</span><strong>Select Latest Original DLC</strong><small>Verified locally in your browser—never uploaded to any server.</small></div>
+              <div class="pipe-step"><span>STEP 02</span><strong>Reconstruct Both TMC Files</strong><small>Uses the verified original checklist and co-pilot settings with the mod’s changes.</small></div>
+              <div class="pipe-step"><span>STEP 03</span><strong>Download 1 TME File</strong><small>Ready to install directly—no separate patched TMC files needed.</small></div>
             </div>
             <div class="actions"><a class="btn btn-primary" href="#patcher">Open One-Step Patcher</a></div>
           </section>
@@ -1659,7 +1663,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
               <div class="phone-info">
                 <span class="eyebrow"><span class="eyebrow-dot"></span>Screen Recording</span>
                 <h3>Drag &amp; Drop into Aerofly</h3>
-                <p>Drag only the single generated full-override <span class="mono" style="color:var(--cyan);">.tme</span> across the split-screen divider. Because the merged checklist is already packed inside, that's the only file you ever need to place.</p>
+                <p>Drag only the single generated full-override <span class="mono" style="color:var(--cyan);">.tme</span> across the split-screen divider. The reconstructed checklist and co-pilot settings are already included, so this is the only optional file you need to place.</p>
                 <p class="phone-tip">Tap the phone screen to pause or resume at any time.</p>
               </div>
             </div>
@@ -1687,7 +1691,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
           <span id="release-status" class="status-pill">Checking releases</span>
           <h2 id="release-title">A350 Dynamics public releases</h2>
           <p id="release-desc">Loading the public release catalog…</p>
-          <p class="eng-note"><strong>Release history policy:</strong> This catalog displays the current and historical public release notes. Only the newest approved release can be built or downloaded through the website. v1.0 remains available as release notes only, not as an older installation.</p>
+          <p class="eng-note"><strong>Release history policy:</strong> This catalog displays the current and historical public release notes. Only the newest approved release can be built or downloaded through the website. All earlier public releases remain available as release notes only, not as older installation packages.</p>
           <p class="eng-note"><strong>Android only:</strong> Do not download this modification for PC or iOS. This project does not promote modifying original Aerofly application or purchased DLC files on any platform.</p>
           <div class="actions">
             <a class="btn btn-glass" href="#systems">Explore aircraft systems</a>
@@ -1732,7 +1736,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
           <div class="breadcrumb"><a href="#index">Overview</a> <span>/</span> <span>Support</span></div>
           <span class="eyebrow"><span class="eyebrow-dot"></span>Troubleshooting &amp; FAQ</span>
           <h1>Support &amp; Compatibility</h1>
-          <p>Quick answers for Android installation, checklist verification, and reporting issues cleanly on the IPACS forum.</p>
+          <p>Quick answers for Android installation, original DLC verification, compatibility and reporting issues on the IPACS forum.</p>
         </div>
       </section>
 
@@ -1762,12 +1766,20 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
             <p>No. This release and its installation guide are intended only for Aerofly FS Global on Android. Please do not download it for PC or iOS. The project does not encourage or support altering original simulator or DLC files on any platform. On Android, use the separate optional TME while leaving the purchased DLC unchanged.</p>
           </details>
           <details>
-            <summary>Do I need to install a separate patched checklist.tmc file?</summary>
-            <p>No. For a new installation, the builder combines your original DLC checklist with the custom procedures. For an update, it verifies your earlier full A350 Dynamics TME and reuses or updates the combined checklist directly inside the latest full-override <span class="mono">.tme</span> package. You only drop that one single <span class="mono">.tme</span> file into Aerofly.</p>
+            <summary>Do I need to install a separate checklist or co-pilot file?</summary>
+            <p>No. The builder locally reconstructs the checklist and co-pilot settings from your latest complete original DLC and places both in the new optional <span class="mono">.tme</span>. You install only that single file alongside the unchanged DLC.</p>
           </details>
           <details>
-            <summary>Why might my original checklist.tmc be rejected by the patcher?</summary>
-            <p>The patcher checks the file hash locally to ensure your baseline matches the supported Aerofly A350-1000 DLC version. If an Aerofly simulator update changes the stock checklist, wait for the matching mod update rather than forcing an old patch.</p>
+            <summary>Why might my original A350 DLC be rejected by the patcher?</summary>
+            <p>The patcher checks the full DLC hash, even if an older DLC contains the same checklist. Make sure you have the supported original purchased DLC. If Aerofly has been updated beyond the supported revision, wait for a compatible mod update. Earlier mod packages and standalone checklists are not accepted by v1.2.1.</p>
+          </details>
+          <details>
+            <summary>Can I update using my existing A350 Dynamics TME?</summary>
+            <p>No. Starting with v1.2.1, use the complete original purchased A350 DLC for both new installations and updates. Build the latest version and replace only the previous optional A350 Dynamics TME.</p>
+          </details>
+          <details>
+            <summary>Do I need ZArchiver?</summary>
+            <p>No archive extraction is required for v1.2.1. An Android file manager is sufficient to locate or copy the complete original DLC and install the generated optional TME.</p>
           </details>
           <details>
             <summary>Does this modify or replace my purchased A350-1000 DLC?</summary>
@@ -1796,28 +1808,28 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
        <div class="breadcrumb"><a href="#index">Overview</a> <span>/</span> <span>One-Step Patcher</span></div>
        <span class="eyebrow"><span class="eyebrow-dot"></span>Browser-local release builder</span>
        <h1>Build your A350 Dynamics package</h1>
-       <p>For a first installation, choose the untouched original <code>checklist.tmc</code> or original purchased A350 DLC. For an update, choose your previous complete <strong>A350 Dynamics .tme</strong>. The browser verifies the input, preserves or updates its combined checklist, and builds one full TME for the latest public release without changing the original DLC.</p>
+       <p>For a first installation or update, choose the latest untouched original purchased <code>dlc_aircraft_a350_1000.tme</code>. The browser verifies the complete archive, reconstructs the checklist and co-pilot settings, and builds one optional TME. Your original DLC is not changed.</p>
      </div>
    </section>
    <section class="section shell builder-layout">
      <div class="panel">
-       <span id="builder-status" class="status-pill">Preparing latest release · Jaskran_A350_ADV_v1.2.tme</span>
+       <span id="builder-status" class="status-pill">Preparing latest release · Jaskran_A350_ADV_v1.2.1.tme</span>
        <h2>Make your installation file</h2>
-       <p id="builder-message" style="margin-top:8px;">For a new installation, select your original A350 checklist or purchased DLC. To update, select an earlier complete A350 Dynamics TME; no original-checklist extraction is needed again. The website creates one complete package for the latest public release.</p>
+       <p id="builder-message" style="margin-top:8px;">Select the complete latest original purchased A350 DLC for new installations and updates. You do not need to extract any files. The website creates one complete optional package locally.</p>
        <p class="build-fine" style="margin-top:10px;"><strong>Android only:</strong> Do not build or download this mod for PC or iOS. Do not edit, replace, or patch original Aerofly game or DLC files on any platform. The Android installation uses a separate optional TME and leaves the purchased DLC unchanged.</p>
        <div class="output-package" aria-label="Package to be generated">
           <span class="output-caption">Your download</span>
-          <code id="output-name">Jaskran_A350_ADV_v1.2.tme</code>
-          <small>A350 Dynamics · checklist and system extension</small>
+          <code id="output-name">Jaskran_A350_ADV_v1.2.1.tme</code>
+          <small>A350 Dynamics · systems, checklist and co-pilot extension</small>
         </div>
         <label class="visually-hidden" for="release-select">A350 Dynamics release</label>
         <select id="release-select" hidden disabled aria-label="A350 Dynamics release"><option value="">Checking release</option></select>
-       <input id="source-input" type="file" accept=".tmc,.tme,.zip" hidden disabled>
-       <button id="drop-zone" class="drop-zone" type="button" data-state="idle" aria-label="Choose your original A350 checklist, purchased DLC or previous A350 Dynamics TME" disabled>
+       <input id="source-input" type="file" accept=".tme" hidden disabled>
+       <button id="drop-zone" class="drop-zone" type="button" data-state="idle" aria-label="Choose your latest original purchased A350 DLC" disabled>
          <span id="picker-state-icon" class="picker-state-icon" aria-hidden="true">+</span>
-         <strong id="picker-title">Choose original checklist, purchased DLC or previous A350 Dynamics TME</strong>
+         <strong id="picker-title">Choose your latest original purchased A350 DLC</strong>
          <span id="picker-file" class="picker-file" hidden></span>
-         <small id="source-label">Original files and verified previous public builds are supported</small>
+         <small id="source-label">Select dlc_aircraft_a350_1000.tme · verified locally</small>
          <span id="picker-change" class="picker-change" hidden>Tap to change file</span>
        </button>
        <section id="source-inspection" class="builder-source-panel" data-state="checking" aria-label="Selected file verification" aria-live="polite" aria-atomic="true" hidden>
@@ -1833,7 +1845,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
          <p id="source-inspection-detail">Checking file contents against the supported release.</p>
        </section>
        <p class="build-fine"><strong>Free community project.</strong> Reuploading or redistributing the mod, sharing modified builds or using original project code, custom systems or other original project assets in another mod, free or paid, requires prior written permission. These terms apply to every release of A350 Dynamics, including the initial release, all previous and current versions, future releases and updates, and modified builds containing my original contributions. <a href="#credits/usage-redistribution" style="color:var(--cyan);text-decoration:underline;">Usage &amp; Redistribution</a></p>
-       <button id="build-button" class="btn btn-primary" type="button" disabled style="width:100%;margin-top:16px;">Build Jaskran_A350_ADV_v1.2.tme</button>
+       <button id="build-button" class="btn btn-primary" type="button" disabled style="width:100%;margin-top:16px;">Build Jaskran_A350_ADV_v1.2.1.tme</button>
        <div id="progress-area" class="build-progress" hidden>
          <p id="progress-text" role="status">Checking files…</p>
          <progress id="progress" max="100" value="0"></progress>
@@ -1847,10 +1859,10 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
          </div>
          <div class="builder-result-file">
            <span>Ready to download</span>
-           <strong id="result-output-name">Jaskran_A350_ADV_v1.2.tme</strong>
+           <strong id="result-output-name">Jaskran_A350_ADV_v1.2.1.tme</strong>
          </div>
          <p id="result-detail"></p>
-         <button id="download-mod" type="button" class="btn btn-primary" style="margin-top:12px;">Download complete v1.2 TME</button>
+         <button id="download-mod" type="button" class="btn btn-primary" style="margin-top:12px;">Download complete v1.2.1 TME</button>
          <p class="build-fine"><strong>Android release only:</strong> Not for PC or iOS. Do not modify original simulator or DLC files.</p>
          <p class="build-fine">The builder verifies file compatibility and package integrity before download. Simulator behavior depends on the aircraft configuration and conditions; the package check is not an in-simulator flight test.</p>
        </div>
@@ -1858,13 +1870,13 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
      <aside class="panel">
        <h3>What this tool will do</h3>
        <ul class="build-guidance">
-         <li>Accept your original purchased A350 checklist/DLC or a complete previous A350 Dynamics TME.</li>
-         <li>Verify the original checksum or the previous release checklist and system-file fingerprints.</li>
-         <li>Reconstruct the checklist for first-time installs; reuse or apply an approved upgrade patch to the previous combined checklist for updates.</li>
-         <li>Insert the verified full checklist into the latest systems core and generate one checked <code>.tme</code>, replacing the previous optional mod.</li>
+         <li>Accept only the complete latest original purchased A350 DLC.</li>
+         <li>Verify the SHA-256 of the complete DLC and both source TMCs.</li>
+         <li>Reconstruct the checklist and co-pilot settings in your browser.</li>
+         <li>Insert both verified TMC files into the latest core and generate one checked <code>.tme</code>. Replace the previous optional mod, not the original DLC.</li>
        </ul>
-       <p class="build-fine">Your selected original or previous-mod file stays in the browser and is not uploaded. The website does not host or distribute the purchased DLC checklist. Previous builds are accepted for updating only after complete verification.</p>
-       <a class="btn btn-subtle" href="#installation/extract" style="width:100%;margin-top:10px;">Finding your checklist</a>
+       <p class="build-fine">Your selected DLC stays on your device and is not uploaded. The website hosts only the optional systems core and delta patches, never the original or complete reconstructed TMC files.</p>
+       <a class="btn btn-subtle" href="#installation/extract" style="width:100%;margin-top:10px;">Finding your original DLC</a>
      </aside>
    </section>
  </div>
@@ -2299,7 +2311,7 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
             title:'A physical change becomes a crew-facing procedure',
             steps:['System condition','Confirmation and phase','Warning / caution / memo','Sensed and manual checklist'],
             desc:'Alerts have different severities and registry priorities. A checklist action is not automatically complete just because its text is visible.',
-            foot:'Source: 227 primary alerts, 75 secondary memos and 1,418 abnormal checklist rows'
+            foot:'Source: 254 primary messages, 75 secondary memos and 1,640 defined abnormal checklist items'
           }
         };
         tabs.addEventListener('click', event => {
@@ -2904,6 +2916,6 @@ button, .btn, .drawer-grid a, .nav-links a, .guide-step figure img {
   </span>
   <button id="builder-toast-close" class="builder-toast-close" type="button" aria-label="Dismiss notification">×</button>
 </div>
-<script type="module" src="./builder.mjs?rev=20261205-picker-toast"></script>
+<script type="module" src="./builder.mjs?rev=20270101-v121-release"></script>
 </body>
 </html>

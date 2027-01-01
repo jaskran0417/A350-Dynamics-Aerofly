@@ -1,8 +1,52 @@
 {
   "schemaVersion": 1,
   "status": "available",
-  "latest": "v1.2",
+  "latest": "v1.2.1",
   "releases": [
+    {
+      "version": "v1.2.1",
+      "approved": true,
+      "date": "2027-01-01",
+      "displayName": "A350 Dynamics v1.2.1",
+      "summary": "A major systems update for Aerofly FS Global on Android, expanding the A350-1000 electrical, fuel, APU, pneumatic, environmental, icing, flight-management and ECAM models while refining ground handling and powered-preset behavior.",
+      "notes": "The One-Step Patcher now requires the complete matching original purchased A350 DLC for both new installations and updates. It verifies the full archive and reconstructs the checklist and co-pilot settings locally, then builds one complete optional TME. Your original DLC remains unchanged. The public mod remains free. Simulator-dependent behavior may vary; release-package integrity checks are not a substitute for flight testing.",
+      "catalogDownload": true,
+      "changes": {
+        "added": [
+          "Icing and anti-ice model: simulated ice accumulation and clearing on wing zones, engine inlet areas and air-data probes; independent detector and heating logic, with effects on air-data and aircraft response. Atmospheric exposure is a simulator approximation, not measured real-world icing data.",
+          "Expanded native APU load model: fuel demand reflects electrical generation, pneumatic demand from packs and engine starting, and ECON-mode airflow demand.",
+          "Expanded pneumatic and air-conditioning model: independent engine bleed and APU sources, bleed valve regulation, pack flow and temperature behavior, hot air, trim-air and cabin/cargo thermal response.",
+          "Additional air-data, anti-ice, APU, pneumatic, electrical and flight-control ECAM procedures and status indications. The primary message registry grows from 227 to 254 entries; 75 secondary memo entries remain registered.",
+          "Additional fuel delivery components: 31 fuel rails, 44 valves and six fuel-flow consumer objects, compared with 29, 40 and five in v1.2.",
+          "Cost-index-dependent managed speed and long-range cruise estimates for the FMS. Scheduling values are simulation estimates, not certified aircraft performance data.",
+          "Separate normal and qualified emergency DC electrical supply paths for SEC2, retaining normal-source priority and actual source-dependent availability."
+        ],
+        "improved": [
+          "Fuel quantities, APU and engine fuel-use indications, and the underlying physical fuel delivery and starvation response.",
+          "BLOCK fuel planning reference and refueling logic: the planned block fuel no longer tracks falling live FOB in flight; capture remains limited to the appropriate preflight ground conditions.",
+          "APU ECON mode, generator and actual pneumatic demand relationships, fuel-pressure indications, automatic shutdown and fuel-qualified dual-engine-failure autostart behavior.",
+          "Engine bleed pressure, pack availability, thermal-zone responses, cabin pressure and related air-system ECAM logic.",
+          "Electrical source qualification, external power connection, actual AC/DC and transformer-rectifier availability, battery contactor and first-power behavior.",
+          "Independent emergency transformer-rectifier voltage indications and APU fuel-pressure indication after fuel-starvation shutdown.",
+          "Flight-control computer power dependency and powered-spawn initialization, preserving genuine loss-of-power and internal-fault indications.",
+          "Refined taxi-only command routing and pushback input isolation, retaining normal aircraft brake and steering behavior.",
+          "Manual fire test behavior and the distinction between an already-powered preset and a genuine first power-up.",
+          "Sensed and manually acknowledged abnormal checklist actions, nested conditional procedures, and information rows. The abnormal checklist collection contains 1,640 defined item objects, including nested items.",
+          "Selected ground and airborne preset states, including pneumatic source availability and flight-deck system initialization.",
+          "Camera movement and damping retained; native HUD rendering uses the original pilot and co-pilot eye points."
+        ],
+        "fixed": [
+          "Addressed the reported long cockpit shutdown after all supplying electrical sources are switched off: affected displays, controls and lamps now require qualified physical power rather than residual bus voltage alone. Actual electrical solver decay and genuine powered equipment remain modeled.",
+          "Corrected unintended flight-control computer initialization on powered starts by using actual normal and emergency DC load availability for SEC2 instead of an additional local supply bus.",
+          "Corrected unwanted automatic differential braking during powered taxi turns through the native co-pilot configuration; global brake assistance remains available.",
+          "Corrected preflight BLOCK/FOB reference coupling while preserving the existing fuel prediction and physical refueling paths.",
+          "Refined APU fuel-pressure reporting during fuel-starvation shutdown, rather than requiring a new start attempt to show the condition.",
+          "Corrected selected abnormal checklist information-row and conditional nesting presentation, including dual-pack and air-data procedures.",
+          "Restored the stock pilot and co-pilot eye points while retaining camera movement and damping; no revised HUD optical model is claimed."
+        ]
+      },
+      "knownBehavior": "The native HUD has a finite eye box and may clip at extreme viewing angles. During gravity gear extension, L/G NOT LOCKED DOWN may briefly appear until downlock. Icing exposure and managed-speed schedules are simulator approximations. The shutdown change is source-verified; exact shutdown timing and emergency transfer behavior depend on simulator conditions."
+    },
     {
       "version": "v1.2",
       "approved": true,

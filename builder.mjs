@@ -1,8 +1,8 @@
-// Latest-release-only browser builder: original DLC or verified earlier mod TME.
-import {getReleaseCatalog,readManifest} from './releases.mjs?rev=20261205-picker-toast';
-import {readPatch,reconstruct,sha256,prettyBytes} from './scripts/checklist.mjs';
-import {inspectInput} from './scripts/update-source.mjs';
-import {assembleMod} from './scripts/archive.mjs';
+// Latest-release-only browser builder; source requirements come from the release manifest.
+import {getReleaseCatalog,readManifest} from './releases.mjs?rev=20270101-v121-release';
+import {readPatch,reconstruct,sha256,prettyBytes} from './scripts/checklist.mjs?rev=20270101-v121-release';
+import {inspectInput} from './scripts/update-source.mjs?rev=20270101-v121-release';
+import {assembleMod} from './scripts/archive.mjs?rev=20270101-v121-release';
 
 const $=id=>document.getElementById(id);
 const s={manifest:null,catalog:null,source:null,selectedFile:null,busy:false,result:null,epoch:0};
@@ -31,8 +31,8 @@ function picker(state,file,source){
   change.textContent=state==='rejected'?'Tap to choose another file':'Tap to change file';
   if(state==='idle'){
     icon.textContent='+';
-    title.textContent='Choose original checklist, purchased DLC or previous A350 Dynamics TME';
-    hint.textContent='Original files and verified previous public builds are supported';
+    title.textContent=s.manifest?.schemaVersion!==1?'Choose your latest original purchased A350 DLC':'Choose original checklist, purchased DLC or previous A350 Dynamics TME';
+    hint.textContent=s.manifest?.schemaVersion!==1?'Select dlc_aircraft_a350_1000.tme · verified locally':'Original files and verified previous public builds are supported';
     target.setAttribute('aria-label','Choose your A350 source file');
   }else if(state==='checking'){
     icon.textContent='…';
@@ -42,7 +42,7 @@ function picker(state,file,source){
   }else if(state==='verified'){
     icon.textContent='✓';
     title.textContent='File accepted — ready to build';
-    hint.textContent=(source?.type==='previous'?'Verified previous A350 Dynamics '+source.version:'Verified original A350 source')+' · '+prettyBytes(file.size);
+    hint.textContent=(source?.type==='previous'?'Verified previous A350 Dynamics '+source.version:(s.manifest?.schemaVersion===2?'Verified original A350 DLC':'Verified original A350 source'))+' · '+prettyBytes(file.size);
     target.setAttribute('aria-label','Accepted '+file.name+'. Tap to change file');
   }else if(state==='building'){
     icon.textContent='…';
@@ -52,7 +52,7 @@ function picker(state,file,source){
   }else if(state==='rejected'){
     icon.textContent='!';
     title.textContent='File not accepted';
-    hint.textContent='Select a supported original or previous A350 Dynamics TME';
+    hint.textContent=s.manifest?.schemaVersion===2?'Select the latest untouched purchased A350 DLC':'Select a supported original or previous A350 Dynamics TME';
     target.setAttribute('aria-label','Rejected '+file.name+'. Tap to choose another file');
   }
 }
@@ -93,9 +93,9 @@ function progress(value,message){
 }
 async function asset(m,file,bytes,hash){
   const r=await fetch('releases/'+m.version+'/'+file,{cache:'no-store',credentials:'omit'});
-  if(!r.ok)throw Error('Required release resource is unavailable: '+file);
+  if(!r.ok)throw Error('Required release files could not be loaded. No installation package was generated. Please try again later.');
   const data=new Uint8Array(await r.arrayBuffer());
-  if(data.length!==bytes||await sha256(data)!==hash)throw Error('Release resource integrity mismatch.');
+  if(data.length!==bytes||await sha256(data)!==hash)throw Error('Required release files could not be verified. No installation package was generated. Please try again later.');
   return data;
 }
 async function checklistForBuild(m,source){
@@ -132,22 +132,22 @@ async function selectFile(file){
   inspection('checking',file,'Checking selected file…','Verifying this file locally. It is not uploaded to a server.');
   try{
     progress(12,'Verifying your selected source locally…');
-    const src=await inspectInput(file,s.manifest,s.catalog);
+    const src=await inspectInput(file,s.manifest,s.catalog,(done,total)=>progress(12+Math.round(58*done/total),'Verifying the complete original DLC locally… '+Math.round(100*done/total)+'%'));
     s.source=src;
     const description=src.type==='previous'?
       'Previous A350 Dynamics '+src.version+' TME verified. Its combined checklist is accepted for the latest '+s.manifest.version+' build.':
-      'Original purchased A350 checklist verified. The builder can now create the complete '+s.manifest.version+' checklist and TME.';
+      s.manifest.schemaVersion===2?'Latest purchased DLC and both original TMC files verified. Ready to build.':'Original purchased A350 checklist verified. The builder can now create the complete '+s.manifest.version+' checklist and TME.';
     inspection('verified',file,'File verified — ready to build',description);
     picker('verified',s.selectedFile,src);
     showToast('success','File verified',s.selectedFile.name+' is ready to build.');
     $('builder-message').textContent=src.type==='previous'?
       'Verified '+src.version+' package. The website will carry its combined checklist into '+s.manifest.version+' and build a single replacement TME. No original DLC extraction is required.':
-      'Original purchased A350 checklist verified. The website will combine the original and custom procedures into the complete '+s.manifest.version+' TME.';
+      s.manifest.schemaVersion===2?'Latest original DLC verified. The patcher will reconstruct the checklist and co-pilot settings on your device.':'Original purchased A350 checklist verified. The website will combine the original and custom procedures into the complete '+s.manifest.version+' TME.';
   }catch(e){
     inspection('rejected',file,'File not accepted — choose another','Verification failed. The selected file cannot be used to build the latest release.');
     picker('rejected',s.selectedFile);
     error(e.message||'Could not verify selected file.');
-    showToast('error','File not accepted',e.message||'Try a different A350 checklist or TME.');
+    showToast('error','File not accepted',e.message||(s.manifest?.schemaVersion===2?'Select the supported original purchased A350 DLC.':'Try a different A350 checklist or TME.'));
   }finally{
     s.busy=false;
     visible('progress-area',false);
@@ -162,15 +162,24 @@ async function build(){
     progress(15,'Checking latest release resources…');
     const checklist=await checklistForBuild(m,source);
     if(checklist.length!==m.outputBytes||await sha256(checklist)!==m.outputSha256)throw Error('The combined checklist does not match the latest release.');
+    let copilot=null;
+    if(m.schemaVersion===2){
+      progress(60,'Reconstructing co-pilot settings from your purchased DLC…');
+      const c=m.copilot,raw=await asset(m,c.patchFile,c.patchBytes,c.patchSha256);
+      const patch=await readPatch(new Blob([raw]),c.targetPath);
+      const v=patch.verification;
+      if(v.originalBytes!==c.originalBytes||v.originalSha256!==c.originalSha256||v.outputBytes!==c.outputBytes||v.outputSha256!==c.outputSha256)throw Error('Co-pilot patch does not match this release.');
+      copilot=await reconstruct(source.copilot,patch,source.copilotSha,c.targetPath);
+    }
     progress(72,'Loading latest aircraft-system core…');
     const core=await asset(m,m.coreFile,m.coreBytes,m.coreSha256);
     progress(85,'Building one complete optional TME…');
-    const blob=await assembleMod(core,checklist,m);
+    const blob=await assembleMod(core,checklist,m,copilot);
     s.result=blob;
     progress(100,'Complete package verified — download ready.');
     $('result-source-name').textContent=source.name;
     $('result-output-name').textContent=m.finalName;
-    $('result-detail').textContent=prettyBytes(blob.size)+(source.type==='previous'?' · updated from '+source.version+' with verified checklist':' · combined from original purchased DLC checklist');
+    $('result-detail').textContent=prettyBytes(blob.size)+(source.type==='previous'?' · updated from '+source.version+' with verified checklist':m.schemaVersion===2?' · checklist and co-pilot rebuilt from verified DLC':' · combined from original purchased DLC checklist');
     $('download-mod').textContent='Download complete '+m.version+' TME';
     $('output-name').textContent=m.finalName;
     visible('result',true);
@@ -233,7 +242,8 @@ $('download-mod').addEventListener('click',()=>{
     $('builder-status').textContent='Latest release ready · '+manifest.version;
     $('output-name').textContent=manifest.finalName;
     $('build-button').textContent='Build '+manifest.finalName;
-    $('builder-message').textContent='Choose your original purchased A350 checklist/DLC for a first installation, or an earlier complete A350 Dynamics TME to build the latest version without repeating checklist extraction.';
+    $('builder-message').textContent=manifest.schemaVersion===2?'Choose the latest unmodified dlc_aircraft_a350_1000.tme from your purchased aircraft. This release requires that complete DLC for both new installs and updates. Your file stays on your device.':'Choose your original purchased A350 checklist/DLC for a first installation, or an earlier complete A350 Dynamics TME to build the latest version without repeating checklist extraction.';
+    picker('idle');
   }catch(e){
     error(e.message||'Release information unavailable.');
     $('builder-message').textContent='Unable to load the latest release. No downloads are enabled.';
